@@ -1,0 +1,159 @@
+{
+  "type": "catalogue",
+  "sequence": 1797266841,
+  "publie_le": "2026-12-14T16:47:21Z",
+  "jeux": [
+    {
+      "id": "marktown",
+      "nom": "MARKTOWN",
+      "studio": "Studio MARKTOWN",
+      "accroche": "Pille la ville. Sème la police. Tente le jackpot.",
+      "genres": [
+        "Braquage",
+        "Action",
+        "Casino",
+        "Solo"
+      ],
+      "resume": "La nuit tombe sur MARKTOWN. Braque les commerces, remplis ton sac, sème la police et mets ton butin à l'abri… avant de tout miser au casino.",
+      "description": [
+        "La nuit tombe sur MARKTOWN. Quatre quartiers, des commerces pleins à craquer et des coffres qui n'attendent que toi. Repère, braque, remplis ton sac… et rentre à la planque avant que les sirènes ne se rapprochent.",
+        "Une alarme, et toute la ville se réveille. Les patrouilles foncent vers ta dernière position connue, leurs phares fouillent chaque rue. Coupe par les ruelles, casse leur ligne de vue… ou finis menotté : tout le butin transporté est alors perdu.",
+        "Au centre de la ville, sous les ampoules et les néons, le casino attend ceux qui ont les poches pleines. Mise l'argent de ta planque aux machines à sous, à la roulette ou au blackjack. Double ta fortune… ou repars braquer."
+      ],
+      "caracteristiques": [
+        {
+          "titre": "Quatre quartiers",
+          "texte": "Une ville de 480 × 480 m, ses rues, ses places, ses planques et ses commerces.",
+          "couleur": "cyan"
+        },
+        {
+          "titre": "Braquages",
+          "texte": "Supérettes, boulangeries et bijouteries : de 1 000 $ à 2 500 $ par coffre.",
+          "couleur": "or"
+        },
+        {
+          "titre": "La police",
+          "texte": "Alarmes, patrouilles et poursuites : reste hors de vue pour semer les agents.",
+          "couleur": "rouge"
+        },
+        {
+          "titre": "Le casino",
+          "texte": "Machines à sous, roulette européenne et blackjack avec un vrai croupier.",
+          "couleur": "rose"
+        },
+        {
+          "titre": "L'équipement",
+          "texte": "Sac de 30 000 $, baskets plus rapides, Glock et AK à l'armurerie.",
+          "couleur": "violet"
+        },
+        {
+          "titre": "Sauvegarde auto",
+          "texte": "La planque et l'équipement sont conservés, même après une mise à jour.",
+          "couleur": "vert"
+        }
+      ],
+      "logo": {
+        "f": "medias/marktown/logo.png",
+        "h": "b0630a7dc8aa2eb2b47524730b6a7ec26b9c9dd5298e789ba0ac97f59355f3c2"
+      },
+      "captures": [
+        {
+          "f": "medias/marktown/captures/01-place-du-casino.jpg",
+          "legende": "La place du casino, au cœur de MARKTOWN",
+          "h": "596e99585b937c60d6460a72e686326639a99753f873aa41d4f6ad36388ef281"
+        },
+        {
+          "f": "medias/marktown/captures/02-entree-du-casino.jpg",
+          "legende": "Devant l'entrée du casino",
+          "h": "091cd567acd7827b696ff1d1e49c2e070a5dfa774b24eda9eed81f9e14e9c8fa"
+        },
+        {
+          "f": "medias/marktown/captures/03-jackpot.jpg",
+          "legende": "Machines à sous : trois 7, jackpot !",
+          "h": "f95410c5da168572b5ab5a2874b912d5b9e26194216b0f5ff4474da0d6fc0e96"
+        },
+        {
+          "f": "medias/marktown/captures/04-roulette.jpg",
+          "legende": "La roulette européenne",
+          "h": "9807b76947e43a10bd05d92e461d4e565073fd5e12da23bfbd92ad502edf3d55"
+        },
+        {
+          "f": "medias/marktown/captures/05-blackjack.jpg",
+          "legende": "Blackjack face au croupier",
+          "h": "a2781bd41bcc39ec4edea5befc7bdad2c8b8a1535b4d9d291327b1de3470a42e"
+        },
+        {
+          "f": "medias/marktown/captures/06-salles-du-casino.jpg",
+          "legende": "Les salles du casino vues du ciel",
+          "h": "0e7c1842fad5d70e211d5965011bb68564307488dd4aab36dcec3dfd119d66ef"
+        }
+      ],
+      "informations": {
+        "Développeur": "Studio MARKTOWN",
+        "Mode": "Solo",
+        "Langue": "Français",
+        "Commandes": "Clavier et souris",
+        "Prix": "Gratuit"
+      },
+      "configuration": {
+        "Système": "Windows 10 ou 11",
+        "Processeur": "Double cœur 2 GHz",
+        "Mémoire": "4 Go de RAM",
+        "Graphismes": "Compatible WebGL 2",
+        "Espace disque": "50 Mo"
+      }
+    }
+  ],
+  "actualites": [
+    {
+      "id": "bienvenue-gameball",
+      "date": "2026-12-14",
+      "etiquette": "GameBall",
+      "jeu": null,
+      "titre": "Bienvenue sur GameBall",
+      "texte": "GameBall est le launcher officiel du studio MARKTOWN. Il installe vos jeux, les garde à jour tout seul et met vos sauvegardes à l'abri. Gratuit, sans compte et sans abonnement."
+    },
+    {
+      "id": "casino-marktown",
+      "date": "2026-12-13",
+      "etiquette": "MARKTOWN",
+      "jeu": "marktown",
+      "titre": "Le casino ouvre ses tables",
+      "texte": "Au centre de la ville, le casino accueille les braqueurs aux poches pleines : machines à sous, roulette européenne et blackjack. Misez l'argent de votre planque… ou repartez braquer.",
+      "image": {
+        "f": "medias/marktown/captures/04-roulette.jpg",
+        "h": "9807b76947e43a10bd05d92e461d4e565073fd5e12da23bfbd92ad502edf3d55"
+      }
+    },
+    {
+      "id": "jackpot-marktown",
+      "date": "2026-12-13",
+      "etiquette": "MARKTOWN",
+      "jeu": "marktown",
+      "titre": "Visez le jackpot",
+      "texte": "Trois 7 alignés et la machine s'emballe : 300 fois la mise. Lumières, sons et pluie de billets directement dans la salle.",
+      "image": {
+        "f": "medias/marktown/captures/03-jackpot.jpg",
+        "h": "f95410c5da168572b5ab5a2874b912d5b9e26194216b0f5ff4474da0d6fc0e96"
+      }
+    },
+    {
+      "id": "progression-conservee",
+      "date": "2026-12-14",
+      "etiquette": "Conseil",
+      "jeu": "marktown",
+      "titre": "Votre progression vous suit",
+      "texte": "Vous jouiez à la version portable de MARKTOWN ? GameBall retrouve votre planque et votre équipement au premier lancement. Une copie de secours de vos sauvegardes est faite à chaque partie."
+    }
+  ],
+  "prochainement": [
+    {
+      "titre": "Projet n° 2",
+      "texte": "Un nouveau jeu du studio se prépare dans l'ombre."
+    },
+    {
+      "titre": "Projet n° 3",
+      "texte": "Encore trop tôt pour en parler…"
+    }
+  ]
+}

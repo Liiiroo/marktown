@@ -1,0 +1,215 @@
+{
+  "type": "canal",
+  "produit": "gameball",
+  "canal": "public",
+  "sequence": 1797266841,
+  "publie_le": "2026-12-14T16:47:21Z",
+  "version": "1.0.0",
+  "entree": "GameBall.App.exe",
+  "fichiers": [
+    {
+      "c": "GameBall.App.exe",
+      "t": 243200,
+      "z": 145774,
+      "h": "201c84297fbd53328948d80d148154165e1a5718b0a78937ff31ccfd088a7c04"
+    },
+    {
+      "c": "Microsoft.Web.WebView2.Core.dll",
+      "t": 703328,
+      "z": 146224,
+      "h": "43319abb99f77a74cc7e05c987e8e3dc9029bfd95bb2bbb9eef61c4976998313"
+    },
+    {
+      "c": "Microsoft.Web.WebView2.WinForms.dll",
+      "t": 38752,
+      "z": 19779,
+      "h": "ad7fa76950f997368c17e8cc83cbaa2e75f8f9b4e66ad793ced7db82cb66caec"
+    },
+    {
+      "c": "amorce/GameBall.exe",
+      "t": 146944,
+      "z": 103767,
+      "h": "32005d6cde2af8787a98bd320e759ebe079a5b7a52794872f4fc484b081430da"
+    },
+    {
+      "c": "runtimes/win-arm64/native/WebView2Loader.dll",
+      "t": 180064,
+      "z": 80093,
+      "h": "048df2f5366a771b8b358be6d0180b7f663f0c5fcc5ab61b5c78888e97408d13"
+    },
+    {
+      "c": "runtimes/win-x64/native/WebView2Loader.dll",
+      "t": 195424,
+      "z": 95124,
+      "h": "37996d81f0f3a13e93549f74f722fce25d70b00e93e4a470c34b75d7231bfd1d"
+    },
+    {
+      "c": "runtimes/win-x86/native/WebView2Loader.dll",
+      "t": 155488,
+      "z": 78788,
+      "h": "1e6a7d2b10b407073e2f8a9d984e1148d31587e6a9e4617c4148e3d4217e9f61"
+    },
+    {
+      "c": "ui/css/gameball.css",
+      "t": 61095,
+      "z": 12128,
+      "h": "74100cd6955c3bc885d7d94ebd6eabeedc7611c3c254c32ad44a2188178b4907"
+    },
+    {
+      "c": "ui/images/gameball-128.png",
+      "t": 21640,
+      "z": 21646,
+      "h": "584c7559305a1fdbd44f093b0b9cf2d3ea9a51e76ba9558a0e4c074547a9ca5e"
+    },
+    {
+      "c": "ui/images/gameball-256.png",
+      "t": 68024,
+      "z": 67472,
+      "h": "c84b8b7c8d0fd5b3d4ad18d1e6be8dff787686889c98ffadd168b835cb617db0"
+    },
+    {
+      "c": "ui/images/gameball.ico",
+      "t": 111046,
+      "z": 85842,
+      "h": "a230a0469a158d78859f443e9f1c77d5a7a07782d68ee2abd7debdf8d710f703"
+    },
+    {
+      "c": "ui/images/gameball.svg",
+      "t": 2535,
+      "z": 766,
+      "h": "019ef9b1542d58211be27567732eff649cc9371dbab64d80ae3314f7c43cdb85"
+    },
+    {
+      "c": "ui/images/marktown-128.png",
+      "t": 13542,
+      "z": 13414,
+      "h": "aaa144cdd78276019745454b7c9fb90cc0e0ae400e16d815e6a5e59986b391ac"
+    },
+    {
+      "c": "ui/images/marktown-256.png",
+      "t": 35513,
+      "z": 35053,
+      "h": "b0630a7dc8aa2eb2b47524730b6a7ec26b9c9dd5298e789ba0ac97f59355f3c2"
+    },
+    {
+      "c": "ui/images/marktown.ico",
+      "t": 78535,
+      "z": 53545,
+      "h": "d94f6e6b4aa56e22a720a6a97b3416c7a7d50e9489014227aace0563034e6867"
+    },
+    {
+      "c": "ui/images/marktown.svg",
+      "t": 873,
+      "z": 405,
+      "h": "996ccc593330d6d522716acbf1a5fc5d8d54addd6bf692218e25b3b89a715fc8"
+    },
+    {
+      "c": "ui/index.html",
+      "t": 12222,
+      "z": 3412,
+      "h": "a9fc15c57c5b3c4f14745b19b5f81512673214fc058159f619393a85e5690e54"
+    },
+    {
+      "c": "ui/js/app.js",
+      "t": 92213,
+      "z": 24983,
+      "h": "aeca2033c0c6b07dd730244facf63a1b59e1a535a7d62ebea8fd3f308745d7c8"
+    },
+    {
+      "c": "ui/js/catalogue-integre.js",
+      "t": 5258,
+      "z": 2111,
+      "h": "09d3df701a93856d1da8cbef6209644d9d64a664e989f0d893fb124bcbb5c2ec"
+    },
+    {
+      "c": "ui/js/demo.js",
+      "t": 6196,
+      "z": 2462,
+      "h": "addc6c2736da12ff422b604d9371820fc5404f5e48a701af21b375b2938a8263"
+    },
+    {
+      "c": "ui/js/outils.js",
+      "t": 9445,
+      "z": 3368,
+      "h": "9da9d323af9b26c714e246c6b094a5f491dcaf31a19101064a4949a27318e101"
+    },
+    {
+      "c": "ui/js/pont.js",
+      "t": 1475,
+      "z": 717,
+      "h": "e17cf158aadf2cbba9246500fa11e943cd85508be28118201ab1a858872bafc5"
+    },
+    {
+      "c": "ui/js/ville.js",
+      "t": 45275,
+      "z": 13082,
+      "h": "d80a497d7081a6d8376d1ca7c1c0257fd9fcea32f787e31130081a8084bfb15b"
+    },
+    {
+      "c": "ui/medias/marktown/captures/01-place-du-casino.jpg",
+      "t": 100845,
+      "z": 95730,
+      "h": "596e99585b937c60d6460a72e686326639a99753f873aa41d4f6ad36388ef281"
+    },
+    {
+      "c": "ui/medias/marktown/captures/02-entree-du-casino.jpg",
+      "t": 77227,
+      "z": 59164,
+      "h": "091cd567acd7827b696ff1d1e49c2e070a5dfa774b24eda9eed81f9e14e9c8fa"
+    },
+    {
+      "c": "ui/medias/marktown/captures/03-jackpot.jpg",
+      "t": 107018,
+      "z": 87082,
+      "h": "f95410c5da168572b5ab5a2874b912d5b9e26194216b0f5ff4474da0d6fc0e96"
+    },
+    {
+      "c": "ui/medias/marktown/captures/04-roulette.jpg",
+      "t": 128121,
+      "z": 121688,
+      "h": "9807b76947e43a10bd05d92e461d4e565073fd5e12da23bfbd92ad502edf3d55"
+    },
+    {
+      "c": "ui/medias/marktown/captures/05-blackjack.jpg",
+      "t": 96762,
+      "z": 86343,
+      "h": "a2781bd41bcc39ec4edea5befc7bdad2c8b8a1535b4d9d291327b1de3470a42e"
+    },
+    {
+      "c": "ui/medias/marktown/captures/06-salles-du-casino.jpg",
+      "t": 100062,
+      "z": 94735,
+      "h": "0e7c1842fad5d70e211d5965011bb68564307488dd4aab36dcec3dfd119d66ef"
+    },
+    {
+      "c": "ui/medias/marktown/logo.png",
+      "t": 35513,
+      "z": 35053,
+      "h": "b0630a7dc8aa2eb2b47524730b6a7ec26b9c9dd5298e789ba0ac97f59355f3c2"
+    },
+    {
+      "c": "version.txt",
+      "t": 5,
+      "z": 25,
+      "h": "92521fc3cbd964bdc9f584a991b89fddaa5754ed1cc96d6d42445338669c1305"
+    }
+  ],
+  "notes": {
+    "nouveautes": [
+      "Première version de GameBall"
+    ],
+    "corrections": []
+  },
+  "historique": [
+    {
+      "version": "1.0.0",
+      "publie_le": "2026-12-14T16:47:21Z",
+      "notes": {
+        "nouveautes": [
+          "Première version de GameBall"
+        ],
+        "corrections": []
+      }
+    }
+  ]
+}

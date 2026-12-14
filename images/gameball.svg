@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="gb-sphere" cx="0.36" cy="0.3" r="0.78">
+      <stop offset="0" stop-color="#6a42c8"/>
+      <stop offset="0.36" stop-color="#2c1570"/>
+      <stop offset="0.74" stop-color="#120a2e"/>
+      <stop offset="1" stop-color="#06040f"/>
+    </radialGradient>
+    <linearGradient id="gb-anneau" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#40ebff"/>
+      <stop offset="0.5" stop-color="#8f3dff"/>
+      <stop offset="1" stop-color="#ff38b8"/>
+    </linearGradient>
+    <linearGradient id="gb-or" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffbea"/>
+      <stop offset="0.4" stop-color="#ffe08a"/>
+      <stop offset="0.75" stop-color="#ffb52e"/>
+      <stop offset="1" stop-color="#ff8a1c"/>
+    </linearGradient>
+    <radialGradient id="gb-reflet" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="gb-avant"><rect x="-40" y="128" width="336" height="200"/></clipPath>
+    <filter id="gb-flou" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+  <circle cx="128" cy="128" r="96" fill="#8f3dff" opacity="0.38" filter="url(#gb-flou)"/>
+  <g transform="rotate(-24 128 128)">
+    <ellipse cx="128" cy="128" rx="116" ry="36" fill="none" stroke="url(#gb-anneau)" stroke-width="10" opacity="0.5"/>
+  </g>
+  <circle cx="128" cy="128" r="90" fill="url(#gb-sphere)"/>
+  <circle cx="128" cy="128" r="89" fill="none" stroke="#c4a2ff" stroke-opacity="0.4" stroke-width="2.5"/>
+  <path d="M128 39 C 86 72, 86 184, 128 217" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="3"/>
+  <path d="M128 39 C 170 72, 170 184, 128 217" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="3"/>
+  <path d="M108 86 Q100 82 100 91 L100 165 Q100 174 108 170 L170 135 Q178 128 170 121 Z" fill="url(#gb-or)"/>
+  <path d="M108 86 Q100 82 100 91 L100 128 L178 128 Q178 124 170 121 Z" fill="#ffffff" opacity="0.18"/>
+  <ellipse cx="96" cy="80" rx="42" ry="24" fill="url(#gb-reflet)" transform="rotate(-28 96 80)"/>
+  <g transform="rotate(-24 128 128)" clip-path="url(#gb-avant)">
+    <ellipse cx="128" cy="128" rx="116" ry="36" fill="none" stroke="url(#gb-anneau)" stroke-width="10"/>
+    <ellipse cx="128" cy="128" rx="116" ry="36" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
+  </g>
+</svg>

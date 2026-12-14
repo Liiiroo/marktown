@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MARKTOWN — Pille la ville. Sème la police. Tente le jackpot.</title>
+<meta name="description" content="MARKTOWN, le jeu de braquage nocturne : pille les commerces des quatre quartiers, sème la police et tente le jackpot au casino.">
+<meta name="theme-color" content="#05060d">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="en-chargement">
+
+<!-- ============ ÉCRAN DE CHARGEMENT ============ -->
+<div id="chargeur" role="dialog" aria-modal="true" aria-label="Chargement de MARKTOWN">
+  <div class="chargeur-porte chargeur-porte-g" aria-hidden="true"></div>
+  <div class="chargeur-porte chargeur-porte-d" aria-hidden="true"></div>
+  <div class="chargeur-contenu">
+    <div class="cadran" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <defs>
+          <radialGradient id="cadranFond" cx="50%" cy="40%" r="65%">
+            <stop offset="0" stop-color="#3a3f52"/><stop offset=".7" stop-color="#171a26"/><stop offset="1" stop-color="#0b0c14"/>
+          </radialGradient>
+          <linearGradient id="cadranOr" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#ffc93c"/><stop offset="1" stop-color="#b8740e"/>
+          </linearGradient>
+        </defs>
+        <circle cx="100" cy="100" r="96" fill="none" stroke="url(#cadranOr)" stroke-width="4"/>
+        <circle class="cadran-progres" cx="100" cy="100" r="88" fill="none" stroke="#ffd65a" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 100 100)"/>
+        <g class="cadran-molette">
+          <circle cx="100" cy="100" r="74" fill="url(#cadranFond)" stroke="#5a6077" stroke-width="2"/>
+          <g class="cadran-graduations"></g>
+          <circle cx="100" cy="100" r="30" fill="#0c0d16" stroke="url(#cadranOr)" stroke-width="3"/>
+          <path d="M100 34 L106 48 L94 48 Z" fill="#ff38b8"/>
+        </g>
+        <text x="100" y="106" text-anchor="middle" class="cadran-pourcent">0</text>
+      </svg>
+    </div>
+    <div class="chargeur-logo" aria-hidden="true"><span class="chargeur-logo-fond">MARKTOWN</span><span class="chargeur-logo-plein">MARKTOWN</span></div>
+    <div class="barre-gyro"></div>
+    <p class="chargeur-etat">Allumage des néons…</p>
+    <div class="chargeur-entrer">
+      <button class="bouton principal" data-entrer="son" type="button"><span class="bouton-texte">Entrer avec la musique</span><span class="bouton-fleche" aria-hidden="true">→</span></button>
+      <button class="lien-discret" data-entrer="muet" type="button">Entrer sans le son</button>
+    </div>
+  </div>
+</div>
+
+<div class="curseur" aria-hidden="true"><span class="curseur-point"></span><span class="curseur-anneau"></span></div>
+<div class="progression-page" aria-hidden="true"></div>
+
+<!-- ============ NAVIGATION ============ -->
+<header class="nav">
+  <a class="nav-logo" href="#accueil" aria-label="MARKTOWN, retour à l'accueil"><span class="gyro" aria-hidden="true"></span>MARKTOWN</a>
+  <nav class="nav-liens" aria-label="Navigation principale">
+    <a href="#jeu" data-section="jeu">Pille la ville</a>
+    <a href="#police" data-section="police">Sème la police</a>
+    <a href="#casino" data-section="casino">Casino</a>
+    <a href="#carte" data-section="carte">Carte</a>
+    <a href="#launcher" data-section="launcher">GameBall</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="bouton-musique" type="button" aria-pressed="false" title="Activer la musique d'ambiance">
+      <span class="egaliseur" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="bouton-musique-texte">Musique</span>
+    </button>
+    <a class="nav-cta" href="#installer">Télécharger <small>GameBall</small></a>
+    <button class="nav-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="menu-mobile" aria-hidden="true">
+  <nav aria-label="Menu mobile">
+    <a href="#accueil">Accueil</a>
+    <a href="#jeu">Pille la ville</a>
+    <a href="#police">Sème la police</a>
+    <a href="#casino">Casino</a>
+    <a href="#carte">Carte</a>
+    <a href="#launcher">GameBall</a>
+  </nav>
+  <p class="menu-mobile-slogan">Pille la ville. Sème la police. Tente le jackpot.</p>
+</div>
+
+<main>
+<!-- ============ ACCUEIL ============ -->
+<section id="accueil" class="hero" aria-label="Accueil">
+  <canvas class="hero-ville" aria-hidden="true"></canvas>
+  <div class="hero-voile" aria-hidden="true"></div>
+  <div class="hero-contenu">
+    <p class="hero-kicker"><span class="gyro" aria-hidden="true"></span>Jeu de braquage · PC</p>
+    <h1 class="logo-geant" aria-label="MARKTOWN">
+      <span class="logo-lettres" aria-hidden="true"><span>M</span><span>A</span><span>R</span><span>K</span><span>T</span><span>O</span><span>W</span><span>N</span></span>
+      <span class="logo-reflet" aria-hidden="true">MARKTOWN</span>
+    </h1>
+    <div class="barre-gyro hero-barre" aria-hidden="true"></div>
+    <p class="slogan">
+      <span class="slogan-1">Pille la ville.</span>
+      <span class="slogan-2">Sème la police.</span>
+      <span class="slogan-3">Tente le jackpot.</span>
+    </p>
+    <div class="hero-boutons">
+      <a class="bouton principal magnetique" href="#jeu"><span class="bouton-texte">Découvrir le jeu</span><span class="bouton-fleche" aria-hidden="true">↓</span></a>
+      <a class="bouton neon magnetique" href="#installer">
+        <span class="bouton-texte">Télécharger GameBall</span><span class="pastille">Gratuit · Windows</span>
+      </a>
+    </div>
+  </div>
+  <a class="indice-defilement" href="#jeu" aria-label="Défiler vers la présentation du jeu"><span class="souris" aria-hidden="true"><i></i></span>Défiler</a>
+</section>
+
+<div class="bande bande-or" aria-hidden="true"><div class="bande-piste">
+  <span>4 quartiers</span><b>✦</b><span>12 commerces à braquer</span><b>✦</b><span>4 armureries</span><b>✦</b><span>1 casino</span><b>✦</b><span>0 pitié</span><b>✦</b>
+  <span>4 quartiers</span><b>✦</b><span>12 commerces à braquer</span><b>✦</b><span>4 armureries</span><b>✦</b><span>1 casino</span><b>✦</b><span>0 pitié</span><b>✦</b>
+</div></div>
+
+<!-- ============ 01 PILLE LA VILLE ============ -->
+<section id="jeu" class="section pille" aria-labelledby="titre-pille">
+  <div class="pille-fond" aria-hidden="true"><div class="plan-ville" data-parallaxe="0.15"></div></div>
+  <div class="section-entete revele">
+    <span class="section-numero" aria-hidden="true">01</span>
+    <p class="kicker"><span class="kicker-trait"></span>Le butin t'attend</p>
+    <h2 id="titre-pille" class="titre-geant titre-or" data-decoupe>Pille la ville</h2>
+    <p class="chapeau">La nuit tombe sur MARKTOWN. Quatre quartiers, des commerces pleins à craquer et des coffres qui n'attendent que toi. Repère, braque, remplis ton sac… et rentre à la planque avant que les sirènes ne se rapprochent.</p>
+  </div>
+
+  <div class="pille-grille">
+    <div class="atouts">
+      <article class="atout revele" data-inclinaison>
+        <div class="atout-icone"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-quartiers"/></svg></div>
+        <h3>Quatre quartiers</h3>
+        <p>Nord-Ouest, Nord-Est, Sud-Ouest, Sud-Est : chacun a sa rue en L, sa place, sa planque et ses commerces. Une ville de 480 × 480 m à arpenter.</p>
+        <span class="atout-stat">4 × 4 bâtiments</span>
+      </article>
+      <article class="atout revele" data-inclinaison>
+        <div class="atout-icone"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-diamant"/></svg></div>
+        <h3>Braquages</h3>
+        <p>Supérettes, boulangeries et bijouteries : entre, maintiens E devant le coffre et vide-le. Plus la boutique est chic, plus le coffre est lourd.</p>
+        <span class="atout-stat">1 000 $ à 2 500 $ par coffre</span>
+      </article>
+      <article class="atout revele" data-inclinaison>
+        <div class="atout-icone"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-sac"/></svg></div>
+        <h3>Le butin</h3>
+        <p>Le sac se remplit à chaque coffre. Tant qu'il est sur ton dos, tout peut s'envoler : dépose-le à la planque pour le mettre à l'abri pour de bon.</p>
+        <span class="atout-stat">Sac de 15 000 $</span>
+      </article>
+      <article class="atout revele" data-inclinaison>
+        <div class="atout-icone"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-cle"/></svg></div>
+        <h3>L'équipement</h3>
+        <p>À l'établi : sac amélioré (30 000 $ de capacité) et baskets plus rapides. À l'armurerie : Glock et AK. Tout se paie avec l'argent de la planque.</p>
+        <span class="atout-stat">Établi · Armurerie</span>
+      </article>
+    </div>
+
+    <div class="coffre-zone revele">
+      <div class="coffre-scene" data-inclinaison-scene>
+        <div class="coffre">
+          <div class="coffre-ombre"></div>
+          <div class="coffre-cote"></div>
+          <div class="coffre-dessus"></div>
+          <div class="coffre-corps">
+            <div class="coffre-interieur">
+              <div class="coffre-lumiere"></div>
+              <div class="etagere etagere-1"><i class="liasse"></i><i class="liasse"></i><i class="liasse"></i><i class="liasse"></i></div>
+              <div class="etagere etagere-2"><i class="lingot"></i><i class="lingot"></i><i class="lingot"></i></div>
+              <div class="etagere etagere-3"><i class="liasse"></i><i class="liasse"></i><i class="bijou"></i><i class="liasse"></i></div>
+            </div>
+            <div class="coffre-porte">
+              <div class="porte-face porte-avant">
+                <span class="porte-rivets"></span>
+                <span class="porte-plaque">MARKTOWN<small>Coffre-fort · modèle 1</small></span>
+                <span class="porte-cadran"><i></i></span>
+                <span class="porte-volant"><i></i><i></i><i></i></span>
+              </div>
+              <div class="porte-face porte-arriere"><span class="porte-pennes"><i></i><i></i><i></i><i></i></span></div>
+              <div class="porte-tranche"></div>
+            </div>
+          </div>
+        </div>
+        <canvas class="coffre-billets" aria-hidden="true"></canvas>
+        <div class="coffre-gain" aria-live="polite"><small>Butin</small><b>+0 $</b></div>
+      </div>
+      <button class="bouton secondaire coffre-bouton magnetique" type="button"><span class="bouton-texte">Ouvrir le coffre</span><span class="bouton-fleche" aria-hidden="true">⟳</span></button>
+    </div>
+  </div>
+
+  <div class="chiffres">
+    <div class="chiffre revele"><b data-compteur="480">0</b><span>mètres de côté</span></div>
+    <div class="chiffre revele"><b data-compteur="12">0</b><span>commerces à braquer</span></div>
+    <div class="chiffre revele"><b data-compteur="4">0</b><span>planques</span></div>
+    <div class="chiffre revele"><b data-compteur="3">0</b><span>jeux de casino</span></div>
+  </div>
+</section>
+
+<div class="bande bande-police" aria-hidden="true"><div class="bande-piste">
+  <span>Police — ne pas franchir</span><b>●</b><span>Zone de braquage</span><b>●</b><span>Police — ne pas franchir</span><b>●</b><span>Zone de braquage</span><b>●</b>
+  <span>Police — ne pas franchir</span><b>●</b><span>Zone de braquage</span><b>●</b><span>Police — ne pas franchir</span><b>●</b><span>Zone de braquage</span><b>●</b>
+</div></div>
+
+<!-- ============ 02 SÈME LA POLICE ============ -->
+<section id="police" class="section police" aria-labelledby="titre-police">
+  <div class="police-faisceaux" aria-hidden="true"><i class="faisceau-rouge"></i><i class="faisceau-bleu"></i></div>
+  <div class="section-entete revele">
+    <span class="section-numero" aria-hidden="true">02</span>
+    <p class="kicker"><span class="kicker-trait"></span>Les sirènes approchent</p>
+    <h2 id="titre-police" class="titre-geant titre-police" data-decoupe>Sème la police</h2>
+    <p class="chapeau">Une alarme, et toute la ville se réveille. Les patrouilles foncent vers ta dernière position connue, leurs phares fouillent chaque rue. Coupe par les ruelles, casse leur ligne de vue… ou finis menotté.</p>
+  </div>
+
+  <div class="poursuite revele">
+    <div class="poursuite-cadre">
+      <canvas class="poursuite-canvas" aria-label="Animation d'une course-poursuite vue du ciel"></canvas>
+      <div class="poursuite-coins" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="poursuite-legende">
+      <span><i class="pt pt-joueur"></i>Toi et ton butin</span>
+      <span><i class="pt pt-police"></i>Patrouille de police</span>
+      <span><i class="pt pt-vue"></i>Champ de vision</span>
+    </div>
+  </div>
+
+  <div class="regles-police">
+    <article class="regle revele">
+      <span class="regle-num">1</span>
+      <h3>L'alerte</h3>
+      <p>Un braquage déclenche l'alarme. Les patrouilles reçoivent ta position par radio et arrivent toutes sirènes hurlantes.</p>
+    </article>
+    <article class="regle revele">
+      <span class="regle-num">2</span>
+      <h3>La poursuite</h3>
+      <p>Chaque policier suit la dernière position où il t'a vu. Sprinte, coupe par les angles, mets des murs entre vous.</p>
+    </article>
+    <article class="regle revele">
+      <span class="regle-num">3</span>
+      <h3>Semer</h3>
+      <p>Reste hors de vue quelques secondes et la police perd ta trace. L'alerte retombe, la ville redevient calme… jusqu'au prochain coup.</p>
+    </article>
+    <article class="regle regle-danger revele">
+      <span class="tampon" aria-hidden="true">Arrêté !</span>
+      <h3>Le prix de l'échec</h3>
+      <p>Si la jauge d'arrestation se remplit, c'est fini : <strong>tout le butin transporté est perdu</strong> et tu repars devant le casino. Seul l'argent déjà déposé en planque reste à toi.</p>
+    </article>
+  </div>
+</section>
+
+<div class="bande bande-neon" aria-hidden="true"><div class="bande-piste">
+  <span>Faites vos jeux</span><b>♠</b><span>Rien ne va plus</span><b>♥</b><span>Jackpot</span><b>♦</b><span>Blackjack</span><b>♣</b>
+  <span>Faites vos jeux</span><b>♠</b><span>Rien ne va plus</span><b>♥</b><span>Jackpot</span><b>♦</b><span>Blackjack</span><b>♣</b>
+</div></div>
+
+<!-- ============ 03 CASINO ============ -->
+<section id="casino" class="section casino" aria-labelledby="titre-casino">
+  <canvas class="casino-particules" aria-hidden="true"></canvas>
+  <div class="casino-deco" aria-hidden="true"></div>
+  <div class="section-entete casino-entete revele">
+    <span class="section-numero" aria-hidden="true">03</span>
+    <p class="kicker"><span class="kicker-trait"></span>Au cœur de la ville</p>
+    <h2 id="titre-casino" class="enseigne-casino">
+      <span class="enseigne-ampoules" aria-hidden="true"></span>
+      <span class="enseigne-petit">Entre dans le</span>
+      <span class="enseigne-grand" data-texte="CASINO">CASINO</span>
+    </h2>
+    <p class="chapeau">Au centre de MARKTOWN, sous les ampoules et les néons, le casino attend ceux qui ont les poches pleines. Mise l'argent de ta planque aux machines à sous, à la roulette ou au blackjack. Double ta fortune… ou repars braquer.</p>
+  </div>
+
+  <!-- Machine à sous interactive -->
+  <div class="casino-bloc casino-machine">
+    <div class="machine-zone revele">
+      <div class="machine" id="machine">
+        <div class="machine-couronne">
+          <div class="machine-ampoules" aria-hidden="true"></div>
+          <div class="machine-enseigne"><span>MARKTOWN</span><b>JACKPOT</b></div>
+        </div>
+        <div class="machine-gains" aria-label="Table des gains">
+          <div><span class="g-symboles"><svg><use href="#sym-sept"/></svg><svg><use href="#sym-sept"/></svg><svg><use href="#sym-sept"/></svg></span><b>×300</b></div>
+          <div><span class="g-symboles"><svg><use href="#sym-diamant"/></svg><svg><use href="#sym-diamant"/></svg><svg><use href="#sym-diamant"/></svg></span><b>×100</b></div>
+          <div><span class="g-symboles"><svg><use href="#sym-lingot"/></svg><svg><use href="#sym-lingot"/></svg><svg><use href="#sym-lingot"/></svg></span><b>×50</b></div>
+          <div><span class="g-symboles"><svg><use href="#sym-cloche"/></svg><svg><use href="#sym-cloche"/></svg><svg><use href="#sym-cloche"/></svg></span><b>×15</b></div>
+          <div><span class="g-symboles"><svg><use href="#sym-cerise"/></svg><svg><use href="#sym-cerise"/></svg><svg><use href="#sym-cerise"/></svg></span><b>×10</b></div>
+          <div><span class="g-symboles"><svg><use href="#sym-citron"/></svg><svg><use href="#sym-citron"/></svg><svg><use href="#sym-citron"/></svg></span><b>×8</b></div>
+        </div>
+        <div class="machine-corps">
+          <div class="machine-fenetre">
+            <div class="rouleau"><div class="rouleau-bande"></div></div>
+            <div class="rouleau"><div class="rouleau-bande"></div></div>
+            <div class="rouleau"><div class="rouleau-bande"></div></div>
+            <div class="ligne-gain" aria-hidden="true"><i></i><i></i></div>
+            <div class="fenetre-reflet" aria-hidden="true"></div>
+          </div>
+          <div class="machine-ecran">
+            <div><span>Jetons</span><b class="m-credits">1 000</b></div>
+            <div><span>Mise</span><b class="m-mise">10</b></div>
+            <div><span>Gain</span><b class="m-gain">0</b></div>
+          </div>
+          <div class="machine-commandes">
+            <button class="m-bouton m-miser" type="button" aria-label="Changer la mise">Mise<small>10 · 50 · 100</small></button>
+            <button class="m-bouton m-jouer" type="button">Jouer</button>
+          </div>
+        </div>
+        <button class="levier" type="button" aria-label="Tirer le levier"><span class="levier-socle"></span><span class="levier-tige"><span class="levier-boule"></span></span></button>
+        <div class="machine-bac"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="machine-message" aria-live="polite">Tire le levier !</div>
+      </div>
+      <canvas class="machine-pluie" aria-hidden="true"></canvas>
+    </div>
+    <div class="casino-texte revele">
+      <p class="kicker kicker-rose"><span class="kicker-trait"></span>Essaie-la ici</p>
+      <h3 class="titre-moyen">Machines à sous</h3>
+      <p>Trois rouleaux, six symboles et une ligne de gain. Aligne trois 7 et la machine s'emballe : <strong>×300</strong> ta mise. Dans le jeu, chaque partie se paie avec l'argent de ta planque et chaque gain y retourne aussitôt.</p>
+      <ul class="liste-neon">
+        <li>Cerise, citron, cloche, lingot, diamant et le 7 doré</li>
+        <li>Mises de 10, 50 ou 100 $ par partie</li>
+        <li>Lumières, sons et jackpot animés directement dans la salle</li>
+      </ul>
+      <p class="mention-fictif"><span aria-hidden="true">ⓘ</span> Démonstration fictive : les jetons du site n'ont aucune valeur et ne s'achètent pas.</p>
+    </div>
+  </div>
+
+  <!-- Roulette + Blackjack -->
+  <div class="casino-duo">
+    <article class="table-jeu table-roulette revele">
+      <div class="table-entete">
+        <p class="kicker kicker-vert"><span class="kicker-trait"></span>Un seul zéro</p>
+        <h3 class="titre-moyen">Roulette européenne</h3>
+        <p>Les 37 numéros dans leur ordre réel, une roue et une bille qui tournent en sens inverse. Plein payé 35 pour 1, douzaines, colonnes, rouge ou noir…</p>
+      </div>
+      <div class="roulette-scene">
+        <canvas class="roulette-canvas" aria-label="Roulette européenne en 3D"></canvas>
+        <div class="roulette-resultat" aria-live="polite"></div>
+      </div>
+      <div class="roulette-pied">
+        <button class="bouton principal petit roulette-lancer magnetique" type="button"><span class="bouton-texte">Lancer la bille</span></button>
+        <div class="roulette-historique" aria-label="Derniers numéros"></div>
+      </div>
+    </article>
+
+    <article class="table-jeu table-blackjack revele">
+      <div class="table-entete">
+        <p class="kicker kicker-bleu"><span class="kicker-trait"></span>Payé 3 pour 2</p>
+        <h3 class="titre-moyen">Blackjack</h3>
+        <p>Un vrai croupier face à toi, un sabot de six jeux. Tire, reste, double ou sépare tes paires. Le croupier s'arrête à 17 et le blackjack paie 3 pour 2.</p>
+      </div>
+      <div class="bj-scene">
+        <div class="bj-tapis">
+          <div class="bj-arc" aria-hidden="true">
+            <svg viewBox="0 0 400 200"><defs><path id="arcBJ" d="M40 40 Q200 170 360 40"/><path id="arcBJ2" d="M70 62 Q200 160 330 62"/></defs>
+              <text><textPath href="#arcBJ" startOffset="50%" text-anchor="middle">BLACKJACK PAYÉ 3 POUR 2</textPath></text>
+              <text class="petit"><textPath href="#arcBJ2" startOffset="50%" text-anchor="middle">LE CROUPIER TIRE JUSQU'À 16 ET RESTE À 17</textPath></text>
+            </svg>
+          </div>
+          <div class="bj-sabot" aria-hidden="true"></div>
+          <div class="bj-cercle" aria-hidden="true"></div>
+          <div class="bj-jetons" aria-hidden="true"></div>
+          <div class="bj-cartes" aria-hidden="true"></div>
+          <div class="bj-score bj-score-croupier" aria-live="polite"></div>
+          <div class="bj-score bj-score-joueur" aria-live="polite"></div>
+        </div>
+        <div class="bj-message" aria-live="polite">Distribue une main !</div>
+      </div>
+      <div class="bj-pied">
+        <button class="bouton principal petit bj-distribuer" type="button"><span class="bouton-texte">Distribuer</span></button>
+        <button class="bouton secondaire petit bj-tirer" type="button" disabled>Tirer</button>
+        <button class="bouton secondaire petit bj-rester" type="button" disabled>Rester</button>
+        <span class="bj-jetons-solde" aria-live="polite">Jetons fictifs : <b>500</b></span>
+      </div>
+    </article>
+  </div>
+
+  <div class="casino-gains">
+    <div class="gain-neon revele"><b>×300</b><span>Trois 7 à la machine</span></div>
+    <div class="gain-neon gain-vert revele"><b>35:1</b><span>Plein à la roulette</span></div>
+    <div class="gain-neon gain-bleu revele"><b>3:2</b><span>Blackjack naturel</span></div>
+  </div>
+  <p class="avertissement-casino revele">Tout est fictif : le casino de MARKTOWN utilise uniquement l'argent virtuel gagné dans le jeu. Aucun argent réel, aucun achat, aucun pari.</p>
+</section>
+
+<!-- ============ 04 CARTE ============ -->
+<section id="carte" class="section carte" aria-labelledby="titre-carte">
+  <div class="section-entete revele">
+    <span class="section-numero" aria-hidden="true">04</span>
+    <p class="kicker"><span class="kicker-trait"></span>Repérage</p>
+    <h2 id="titre-carte" class="titre-geant titre-cyan" data-decoupe>La ville</h2>
+    <p class="chapeau">Un carré de 480 mètres, quatre grands axes, quatre bassins et une place ronde avec le casino en son cœur. Survole les lieux pour préparer ton prochain coup.</p>
+  </div>
+  <div class="carte-grille">
+    <div class="carte-filtres revele" role="group" aria-label="Afficher sur la carte">
+      <button type="button" class="filtre actif" data-filtre="tout"><i style="--c:#eef1f8"></i>Tout</button>
+      <button type="button" class="filtre" data-filtre="casino"><i style="--c:#ffd65a"></i>Casino</button>
+      <button type="button" class="filtre" data-filtre="quartier"><i style="--c:#b48cff"></i>Quartiers</button>
+      <button type="button" class="filtre" data-filtre="commerce"><i style="--c:#ff7a59"></i>Commerces</button>
+      <button type="button" class="filtre" data-filtre="armurerie"><i style="--c:#ff3b4e"></i>Armureries</button>
+      <button type="button" class="filtre" data-filtre="planque"><i style="--c:#3ee07f"></i>Planques</button>
+      <button type="button" class="filtre" data-filtre="bassin"><i style="--c:#40ebff"></i>Bassins</button>
+      <p class="carte-aide">Survole ou touche un repère pour découvrir le lieu.</p>
+    </div>
+    <div class="carte-cadre revele">
+      <div class="carte-plateau">
+        <svg class="carte-svg" viewBox="-262 -262 524 524" role="img" aria-label="Carte de MARKTOWN"></svg>
+        <div class="carte-radar" aria-hidden="true"></div>
+      </div>
+      <div class="carte-fiche" role="tooltip" aria-hidden="true">
+        <p class="fiche-type"></p>
+        <h3 class="fiche-titre"></h3>
+        <p class="fiche-texte"></p>
+        <p class="fiche-stat"></p>
+      </div>
+      <span class="carte-boussole" aria-hidden="true">N</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 LAUNCHER ============ -->
+<section id="launcher" class="section launcher" aria-labelledby="titre-launcher">
+  <div class="section-entete revele">
+    <span class="section-numero" aria-hidden="true">05</span>
+    <p class="kicker"><span class="kicker-trait"></span><span>Disponible · <span class="gb-insecable">Windows 10 et 11</span></span></p>
+    <h2 id="titre-launcher" class="titre-geant titre-violet gb-titre"><img class="gb-logo" src="images/gameball.svg" alt="" width="96" height="96"><span data-decoupe>GameBall</span></h2>
+    <p class="chapeau">Le launcher officiel de MARKTOWN. Installe le jeu en un clic, reçois chaque mise à jour automatiquement et garde ta progression. Gratuit, sans compte, sans abonnement.</p>
+  </div>
+  <div class="launcher-scene revele">
+    <div class="gb-galerie" data-gb-galerie>
+      <figure class="gb-ecran">
+        <img src="images/gameball/accueil.jpg" alt="Accueil de GameBall : MARKTOWN à la une, bibliothèque et actualités" width="1348" height="848" data-gb-grand>
+        <figcaption data-gb-legende>L'accueil : MARKTOWN à la une, ta bibliothèque et les actualités.</figcaption>
+      </figure>
+      <div class="gb-vignettes" role="tablist" aria-label="Captures de GameBall">
+        <button class="actif" type="button" data-gb-src="images/gameball/accueil.jpg" data-gb-texte="L'accueil : MARKTOWN à la une, ta bibliothèque et les actualités."><img src="images/gameball/accueil.jpg" alt="" loading="lazy"><span>Accueil</span></button>
+        <button type="button" data-gb-src="images/gameball/jeu.jpg" data-gb-texte="La page de MARKTOWN : captures, notes de mise à jour, vérification des fichiers."><img src="images/gameball/jeu.jpg" alt="" loading="lazy"><span>MARKTOWN</span></button>
+        <button type="button" data-gb-src="images/gameball/telechargements.jpg" data-gb-texte="Les téléchargements : vitesse, temps restant, pause et reprise."><img src="images/gameball/telechargements.jpg" alt="" loading="lazy"><span>Téléchargements</span></button>
+        <button type="button" data-gb-src="images/gameball/parametres.jpg" data-gb-texte="Les paramètres : mises à jour automatiques, dossier des jeux, démarrage avec Windows."><img src="images/gameball/parametres.jpg" alt="" loading="lazy"><span>Paramètres</span></button>
+      </div>
+    </div>
+    <div class="launcher-atouts gb-atouts">
+      <div class="revele"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-biblio"/></svg><b>Ta bibliothèque</b><span>MARKTOWN et les futurs jeux du studio, au même endroit</span></div>
+      <div class="revele"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-telecharger"/></svg><b>Mises à jour automatiques</b><span>Chaque nouvelle version arrive toute seule, jamais pendant une partie</span></div>
+      <div class="revele"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-coffre"/></svg><b>Progression conservée</b><span>Tes sauvegardes sont gardées et copiées automatiquement</span></div>
+      <div class="revele"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-bouclier"/></svg><b>Fichiers vérifiés</b><span>Chaque téléchargement est contrôlé et signé ; retour arrière si un problème survient</span></div>
+      <div class="revele"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-journal"/></svg><b>Actualités</b><span>Nouveautés, événements et notes de mise à jour</span></div>
+      <div class="revele"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-eclair"/></svg><b>Léger et gratuit</b><span>Quelques Mo, sans compte, sans droits administrateur</span></div>
+    </div>
+
+    <div class="gb-installer revele" id="installer">
+      <h3 class="gb-installer-titre">Installer et lancer MARKTOWN</h3>
+      <ol class="gb-etapes">
+        <li><b>Télécharge GameBall</b><span>Avec le bouton ci-dessous : un seul fichier, <code>GameBall-Installation.exe</code>.</span></li>
+        <li><b>Ouvre le fichier</b><span>L'installation prend quelques secondes, sans droits administrateur. Si Windows affiche « Windows a protégé votre ordinateur », clique sur <i>Informations complémentaires</i> puis <i>Exécuter quand même</i>.</span></li>
+        <li><b>Installe MARKTOWN</b><span>Dans GameBall, ouvre la page de MARKTOWN et clique sur <i>Installer</i>.</span></li>
+        <li><b>Joue</b><span>Clique sur <i>Jouer</i>. Les mises à jour arriveront ensuite automatiquement.</span></li>
+      </ol>
+    </div>
+
+    <a class="bouton neon grand-bientot magnetique gb-telecharger" href="telecharger/GameBall-Installation.exe" download data-gb-telecharger>
+      <span class="bouton-texte">Télécharger GameBall</span><span class="pastille" data-gb-info>Windows 10 et 11 · gratuit</span>
+    </a>
+    <p class="gb-note">Configuration : Windows 10 ou 11. GameBall utilise le composant Microsoft Edge WebView2, déjà présent sur Windows 11 et sur la plupart des PC Windows 10.</p>
+  </div>
+</section>
+</main>
+
+<!-- ============ PIED DE PAGE ============ -->
+<footer class="pied">
+  <div class="pied-haut">
+    <div class="pied-marque">
+      <span class="pied-logo">MARKTOWN</span>
+      <div class="barre-gyro" aria-hidden="true"></div>
+      <p>Pille la ville. Sème la police. Tente le jackpot.</p>
+    </div>
+    <nav class="pied-liens" aria-label="Plan du site">
+      <a href="#accueil">Accueil</a><a href="#jeu">Pille la ville</a><a href="#police">Sème la police</a>
+      <a href="#casino">Casino</a><a href="#carte">Carte</a><a href="#launcher">GameBall</a>
+    </nav>
+  </div>
+  <div class="pied-bas">
+    <p>© 2026 MARKTOWN. Jeu en développement pour PC. Les illustrations du site sont des représentations artistiques.</p>
+    <p>Les jeux de casino de MARKTOWN sont fictifs et n'utilisent que l'argent virtuel du jeu : aucun argent réel.</p>
+    <a class="retour-haut" href="#accueil" aria-label="Revenir en haut">↑</a>
+  </div>
+</footer>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<!-- ============ ICÔNES ET SYMBOLES ============ -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gOr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6cf"/><stop offset=".45" stop-color="#ffd24a"/><stop offset="1" stop-color="#c47a0e"/></linearGradient>
+    <linearGradient id="gRouge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b6b"/><stop offset=".55" stop-color="#e0142c"/><stop offset="1" stop-color="#8a0a19"/></linearGradient>
+    <linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9feff"/><stop offset=".5" stop-color="#5ff0ff"/><stop offset="1" stop-color="#1b8fd6"/></linearGradient>
+    <linearGradient id="gCitron" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff9b0"/><stop offset=".6" stop-color="#ffd92e"/><stop offset="1" stop-color="#d99a00"/></linearGradient>
+    <radialGradient id="gCerise" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#ff9aa6"/><stop offset=".4" stop-color="#e8102e"/><stop offset="1" stop-color="#6a0012"/></radialGradient>
+  </defs>
+  <symbol id="sym-sept" viewBox="0 0 64 64">
+    <path d="M12 10h42l-4 10c-9 12-14 23-16 36H20c2-13 8-25 18-34H16z" fill="url(#gRouge)" stroke="#ffd24a" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M18 13h30" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="sym-cerise" viewBox="0 0 64 64">
+    <path d="M22 40C24 26 32 14 46 8M42 42c0-14-2-24 4-34" fill="none" stroke="#2f9e3a" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M46 8c-6 0-12 3-14 8 6 1 11-2 14-8z" fill="#3fc24f"/>
+    <circle cx="21" cy="45" r="11" fill="url(#gCerise)"/><circle cx="43" cy="47" r="11" fill="url(#gCerise)"/>
+    <circle cx="17" cy="41" r="3" fill="#fff" opacity=".6"/><circle cx="39" cy="43" r="3" fill="#fff" opacity=".6"/>
+  </symbol>
+  <symbol id="sym-citron" viewBox="0 0 64 64">
+    <path d="M8 34c2-14 16-24 30-22 12 2 19 10 19 20-1 14-16 22-30 20C16 50 7 44 8 34z" fill="url(#gCitron)" stroke="#b37d00" stroke-width="2.5"/>
+    <path d="M55 30l5-2M9 36l-5 2" stroke="#b37d00" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="26" cy="24" rx="8" ry="3.5" fill="#fff" opacity=".55" transform="rotate(-15 26 24)"/>
+  </symbol>
+  <symbol id="sym-cloche" viewBox="0 0 64 64">
+    <path d="M32 6c3 0 4 2 4 4 10 3 14 12 14 22 0 8 3 12 7 15H7c4-3 7-7 7-15 0-10 4-19 14-22 0-2 1-4 4-4z" fill="url(#gOr)" stroke="#8a5200" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="32" cy="53" r="6" fill="url(#gOr)" stroke="#8a5200" stroke-width="2"/>
+    <path d="M22 18c-3 5-4 12-4 20" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="sym-lingot" viewBox="0 0 64 64">
+    <path d="M6 46l10-22h32l10 22z" fill="url(#gOr)" stroke="#8a5200" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M16 24h32l-6 8H22z" fill="#fff3b8" opacity=".75"/>
+    <text x="32" y="43" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="11" fill="#8a5200">999</text>
+  </symbol>
+  <symbol id="sym-diamant" viewBox="0 0 64 64">
+    <path d="M14 14h36l10 14-28 30L4 28z" fill="url(#gCyan)" stroke="#0b5f99" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M4 28h56M24 14l-4 14 12 30 12-30-4-14M20 28l12-14 12 14" fill="none" stroke="#0b5f99" stroke-width="1.6" stroke-linejoin="round" opacity=".8"/>
+    <path d="M16 17l6 8" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  </symbol>
+  <symbol id="ic-quartiers" viewBox="0 0 48 48"><path d="M6 6h15v15H6zM27 6h15v15H27zM6 27h15v15H6zM27 27h15v15H27z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="24" r="5" fill="currentColor"/></symbol>
+  <symbol id="ic-diamant" viewBox="0 0 48 48"><path d="M12 10h24l8 11-20 21L4 21z M4 21h40 M18 10l-3 11 9 21 9-21-3-11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-sac" viewBox="0 0 48 48"><path d="M18 12h12l-3 6c9 3 14 11 14 18 0 5-4 8-17 8S7 41 7 36c0-7 5-15 14-18z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 24v14M28 27c-1-2-7-2-7 1s7 2 7 5-6 3-7 1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M17 12l3-5h8l3 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-cle" viewBox="0 0 48 48"><path d="M29 7a12 12 0 1 0 6 22l9 9-4 4-3-3-3 3-3-3-3 3-4-4 9-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" transform="rotate(90 24 24)"/><circle cx="18" cy="30" r="4" fill="currentColor"/></symbol>
+  <symbol id="ic-maison" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-biblio" viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.8-1 3 15.5-3.8 1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-journal" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 12h7M7 15h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="ic-telecharger" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-reglages" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="ic-coffre" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.8V7M15.2 12H17M6 19v2M18 19v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="ic-bouclier" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-eclair" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</svg>
+
+<script src="js/outils.js"></script>
+<script src="js/musique.js"></script>
+<script src="js/ville.js"></script>
+<script src="js/coffre.js"></script>
+<script src="js/police.js"></script>
+<script src="js/casino.js"></script>
+<script src="js/carte.js"></script>
+<script src="js/principal.js"></script>
+<script src="telecharger/version.js" async></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+{
+  "type": "canal",
+  "produit": "marktown",
+  "canal": "public",
+  "sequence": 1797275927,
+  "publie_le": "2026-12-14T19:18:47Z",
+  "version": "0.1.0",
+  "entree": "index.html",
+  "fichiers": [
+    {
+      "c": "2690220.json",
+      "t": 14567,
+      "z": 3508,
+      "h": "5d87813797020ffa282d0084e5032bca4871dac4b222e0bca7598bef11a84721"
+    },
+    {
+      "c": "config.json",
+      "t": 49467,
+      "z": 9438,
+      "h": "0328cf9b1b3731af014433f6cbd7d71b4261c892afcfdb5bc4395e80c733bd44"
+    },
+    {
+      "c": "files/assets/320097018/1/sky.png",
+      "t": 147883,
+      "z": 147699,
+      "h": "679dad8e5f95f1b0a28412859e8ce67852b3d8fe71d323d4ae89929441667c06"
+    },
+    {
+      "c": "files/assets/320097019/1/sky_posx.png",
+      "t": 172680,
+      "z": 172713,
+      "h": "00f248e94573a0957f0979279507fb5f40acc7791d3acc982cd942819e1de000"
+    },
+    {
+      "c": "files/assets/320097020/1/sky_posy.png",
+      "t": 170046,
+      "z": 170097,
+      "h": "43192c396505a5cd2061abd90ff032f53296daedf5562f01ce186a9cb06ebf9e"
+    },
+    {
+      "c": "files/assets/320097021/1/sky_negy.png",
+      "t": 152642,
+      "z": 152693,
+      "h": "668e76a483eb082dd92c3cd0740deec89a23a0f866cf13dff56190a2f979bbc6"
+    },
+    {
+      "c": "files/assets/320097022/1/sky_posz.png",
+      "t": 198593,
+      "z": 198636,
+      "h": "ad25c0a4d148f4877012455e668e41bb9187a1e1ad797932ae26d290a3edd261"
+    },
+    {
+      "c": "files/assets/320097023/1/sky_negz.png",
+      "t": 147065,
+      "z": 147104,
+      "h": "f6f64d099560b82fcd5ac94f64d02aeed0947923584a3338f86a4660449b14eb"
+    },
+    {
+      "c": "files/assets/320097024/1/sky_negx.png",
+      "t": 155167,
+      "z": 155218,
+      "h": "56ab5a1b1d565faafd67dd18157f160c4f0b01f636d8d6fe7ac1d0e68724e921"
+    },
+    {
+      "c": "index.html",
+      "t": 549,
+      "z": 321,
+      "h": "fb0de5f45f995d7f7eeaa89d77265191828770b19ddac4f86ab6c21570443a14"
+    },
+    {
+      "c": "js/esm.mjs",
+      "t": 462082,
+      "z": 133267,
+      "h": "4459f13c78d410c7f3627dcde754220d2c4a5c4de606046dd9c5117f6f4ccbfb"
+    },
+    {
+      "c": "js/index.mjs",
+      "t": 3205128,
+      "z": 713133,
+      "h": "512077c8acdd0e668c2b8020a16609edb4f419e9ac72e217bb6f9629824b385e"
+    },
+    {
+      "c": "logo.png",
+      "t": 2599,
+      "z": 2622,
+      "h": "63b9998dd789d05738630d8d9d709cc64dab7652e892f7d62a695a7c9ceb4e28"
+    },
+    {
+      "c": "manifest.json",
+      "t": 343,
+      "z": 166,
+      "h": "39501bf363fa14ac6f38fc4ef4ba83f96f1885be422ccc3464a1768fa5364acb"
+    },
+    {
+      "c": "styles.css",
+      "t": 736,
+      "z": 340,
+      "h": "14621356b978e60a93d3667bbcbb05dc88e9469a5b2e000c02eee95f6e714646"
+    }
+  ],
+  "notes": {
+    "nouveautes": [
+      "Ouverture du casino avec machines à sous, roulette et blackjack",
+      "Système de poursuite policière",
+      "Carte agrandie à 480 × 480 mètres"
+    ],
+    "corrections": []
+  },
+  "historique": [
+    {
+      "version": "0.1.0",
+      "publie_le": "2026-12-14T19:18:47Z",
+      "notes": {
+        "nouveautes": [
+          "Ouverture du casino avec machines à sous, roulette et blackjack",
+          "Système de poursuite policière",
+          "Carte agrandie à 480 × 480 mètres"
+        ],
+        "corrections": []
+      }
+    }
+  ]
+}
